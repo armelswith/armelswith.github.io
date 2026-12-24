@@ -789,13 +789,15 @@ p {
 }
 
 .hero__portrait img {
+  --float-range: 10px;
+  --float-tilt: -0.5deg;
   width: 100%;
   height: auto;
   aspect-ratio: 771 / 713;
   object-fit: cover;
   mix-blend-mode: multiply;
   filter: brightness(1.22) saturate(0.98) contrast(1.02);
-  animation: floatY 7s ease-in-out infinite;
+  animation: photoFloat 6.5s ease-in-out infinite;
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, #000 30%, #000 84%, transparent 100%),
     linear-gradient(to bottom, transparent 0%, #000 9%, #000 72%, transparent 100%);
@@ -997,6 +999,490 @@ p {
   padding-top: var(--space-14);
 }
 
+/* ---------- 6a. Dossiers flottants en verre (Projets / Réalisations) ---------- */
+.folders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: end;
+}
+
+.folders__hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: var(--space-5);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--slate-500);
+}
+
+.folders__hint svg {
+  flex: none;
+  color: var(--blue-600);
+  animation: tapHint 2.6s ease-in-out infinite;
+}
+
+.folder {
+  --folder-glow: rgba(59, 130, 246, 0.45);
+  --folder-ring: rgba(59, 130, 246, 0.55);
+  --folder-range: 9px;
+  --folder-tilt: -0.6deg;
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 30px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+  animation: folderFloat 6.8s ease-in-out infinite;
+}
+
+.folder--realisations {
+  --folder-glow: rgba(139, 92, 246, 0.45);
+  --folder-ring: rgba(139, 92, 246, 0.55);
+  --folder-tilt: 0.6deg;
+  animation-delay: -3.4s;
+}
+
+.folder:focus-visible {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 8px;
+}
+
+/* Dos du dossier (avec onglet) */
+.folder__back {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: 12px;
+  left: 0;
+  overflow: hidden;
+  border-radius: 26px 30px 28px 28px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 32%),
+    linear-gradient(135deg, #1D4ED8 0%, #3B82F6 26%, #6366F1 56%, #8B5CF6 82%, #4F46E5 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -20px 30px -20px rgba(15, 23, 42, 0.4),
+    0 30px 50px -28px rgba(29, 78, 216, 0.55);
+  opacity: 0.92;
+}
+
+.folder--realisations .folder__back {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 32%),
+    linear-gradient(135deg, #4338CA 0%, #6366F1 24%, #8B5CF6 52%, #C084FC 76%, #F59E0B 118%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -20px 30px -20px rgba(15, 23, 42, 0.4),
+    0 30px 50px -28px rgba(99, 102, 241, 0.55);
+}
+
+.folder__tab {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  max-width: 58%;
+  padding: 0 20px 4px 18px;
+  border-radius: 26px 24px 0 0;
+  background: linear-gradient(135deg, #1D4ED8 0%, #3B82F6 28%, #5B63F2 68%, #6366F1 100%);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.35);
+}
+
+/* Courbe douce entre l'onglet et le haut du dossier */
+.folder__tab::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(circle at 100% 0, transparent 35px, #6366F1 36px);
+}
+
+.folder--realisations .folder__tab {
+  background: linear-gradient(135deg, #4338CA 0%, #6366F1 30%, #7C5CF5 68%, #8B5CF6 100%);
+}
+
+.folder--realisations .folder__tab::after {
+  background: radial-gradient(circle at 100% 0, transparent 35px, #8B5CF6 36px);
+}
+
+.folder__tab-icon {
+  flex: none;
+  color: #BAE6FD;
+}
+
+.folder--realisations .folder__tab-icon {
+  color: #FDE68A;
+}
+
+/* Poche avant du dossier : verre dépoli irisé */
+.folder__shell {
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  min-height: 258px;
+  margin: 36px 0 0 14px;
+  padding: 28px 24px 22px;
+  border-radius: 26px 28px 28px 28px;
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.16) 26%, rgba(255, 255, 255, 0.04) 52%, rgba(255, 255, 255, 0.24) 100%),
+    radial-gradient(110% 90% at 6% 4%, rgba(103, 232, 249, 0.72) 0%, rgba(103, 232, 249, 0) 56%),
+    radial-gradient(100% 100% at 98% 100%, rgba(192, 132, 252, 0.7) 0%, rgba(192, 132, 252, 0) 58%),
+    linear-gradient(135deg, rgba(34, 211, 238, 0.55) 0%, rgba(59, 130, 246, 0.5) 36%, rgba(99, 102, 241, 0.52) 64%, rgba(168, 85, 247, 0.58) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.45);
+  backdrop-filter: blur(18px) saturate(1.45);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 -24px 34px -22px rgba(30, 41, 120, 0.55),
+    inset 0 0 30px rgba(255, 255, 255, 0.18),
+    0 34px 58px -28px rgba(30, 64, 175, 0.55),
+    0 12px 22px -14px rgba(15, 23, 42, 0.28);
+  transition: transform 0.45s var(--ease), box-shadow 0.4s var(--ease), border-color 0.3s, scale 0.35s var(--ease);
+  transform-origin: 50% 100%;
+}
+
+.folder--realisations .folder__shell {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.16) 26%, rgba(255, 255, 255, 0.04) 52%, rgba(255, 255, 255, 0.24) 100%),
+    radial-gradient(110% 90% at 6% 4%, rgba(165, 180, 252, 0.72) 0%, rgba(165, 180, 252, 0) 55%),
+    radial-gradient(100% 100% at 98% 100%, rgba(251, 191, 36, 0.58) 0%, rgba(251, 191, 36, 0) 58%),
+    linear-gradient(135deg, rgba(129, 140, 248, 0.58) 0%, rgba(99, 102, 241, 0.5) 36%, rgba(168, 85, 247, 0.54) 66%, rgba(217, 70, 239, 0.48) 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 -24px 34px -22px rgba(49, 46, 129, 0.55),
+    inset 0 0 30px rgba(255, 255, 255, 0.18),
+    0 34px 58px -28px rgba(79, 70, 229, 0.55),
+    0 12px 22px -14px rgba(15, 23, 42, 0.28);
+}
+
+/* Reflet vitré en diagonale */
+.folder__shell::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.14) 16%, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, 0.16) 100%);
+  pointer-events: none;
+}
+
+/* Images des projets en arrière-plan, derrière le verre dépoli */
+.folder__images {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.folder__img {
+  --img-range: 14px;
+  position: absolute;
+  display: block;
+  height: auto;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 18px 34px -16px rgba(15, 23, 42, 0.6);
+  animation: folderImgFloat 7.6s ease-in-out infinite;
+}
+
+.folder--projets .folder__img--a {
+  top: -14%;
+  right: 17%;
+  width: 32%;
+  aspect-ratio: 640 / 758;
+  object-position: center top;
+  transform: rotate(-7deg);
+}
+
+.folder--projets .folder__img--b {
+  right: -5%;
+  bottom: -16%;
+  width: 54%;
+  aspect-ratio: 16 / 10;
+  object-position: top center;
+  transform: rotate(4deg);
+  animation-delay: -2.8s;
+  animation-duration: 8.8s;
+}
+
+.folder--realisations .folder__img--a {
+  top: -16%;
+  right: 20%;
+  width: 30%;
+  aspect-ratio: 780 / 1100;
+  object-position: top center;
+  transform: rotate(6deg);
+}
+
+.folder--realisations .folder__img--b {
+  right: -4%;
+  bottom: -18%;
+  width: 34%;
+  aspect-ratio: 780 / 1100;
+  object-position: top center;
+  transform: rotate(-5deg);
+  animation-delay: -3.6s;
+  animation-duration: 8.4s;
+}
+
+.folder__frost {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(100deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.58) 38%, rgba(255, 255, 255, 0.18) 68%, rgba(255, 255, 255, 0.08) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.16) 100%);
+  -webkit-backdrop-filter: blur(2.6px) saturate(1.15);
+  backdrop-filter: blur(2.6px) saturate(1.15);
+  pointer-events: none;
+}
+
+.folder__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 64%;
+}
+
+.folder__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1E3A8A;
+}
+
+.folder--realisations .folder__eyebrow {
+  color: #4C1D95;
+}
+
+.folder__title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 2.5vw, 2.125rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: #0F172A;
+  white-space: nowrap;
+}
+
+.folder__desc {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #1E293B;
+}
+
+.folder__names {
+  margin-top: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #334155;
+}
+
+.folder__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 9px 14px 9px 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 14px 26px -14px rgba(15, 23, 42, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.folder__cta-icon {
+  flex: none;
+  transition: transform 0.35s var(--ease);
+}
+
+.folder:hover .folder__cta,
+.folder:focus-visible .folder__cta {
+  background: #1D4ED8;
+}
+
+.folder--realisations:hover .folder__cta,
+.folder--realisations:focus-visible .folder__cta {
+  background: #6D28D9;
+}
+
+.folder:active .folder__shell {
+  scale: 0.985;
+}
+
+.folder:hover .folder__shell {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.5),
+    inset 0 -24px 34px -22px rgba(30, 41, 120, 0.55),
+    inset 0 0 34px rgba(255, 255, 255, 0.24),
+    0 42px 66px -28px var(--folder-glow),
+    0 16px 26px -14px rgba(15, 23, 42, 0.3);
+}
+
+.folder.is-open .folder__shell {
+  transform: perspective(900px) rotateX(-4deg) translateY(2px);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1.5px 0 #fff,
+    inset 0 0 40px rgba(255, 255, 255, 0.3),
+    0 0 0 3px var(--folder-ring),
+    0 44px 70px -28px var(--folder-glow);
+}
+
+.folder.is-open .folder__cta {
+  background: #1D4ED8;
+}
+
+.folder--realisations.is-open .folder__cta {
+  background: #6D28D9;
+}
+
+.folder.is-open .folder__cta-icon {
+  transform: rotate(180deg);
+}
+
+/* Panneaux de projets révélés à l'ouverture d'un dossier */
+.projects__panels {
+  margin-top: var(--space-6);
+}
+
+.projects__panel {
+  scroll-margin-top: 96px;
+}
+
+.projects__panel[hidden] {
+  display: none;
+}
+
+.projects__panel.is-open {
+  animation: panelOpen 0.45s var(--ease) both;
+}
+
+.projects__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px dashed var(--slate-200);
+}
+
+.projects__panel-label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--blue-700);
+}
+
+.projects__panel-label .eyebrow__mark {
+  color: var(--amber-500);
+}
+
+.projects__panel--realisations .projects__panel-label {
+  color: #6D28D9;
+}
+
+.projects__panel-count {
+  padding: 3px 10px;
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  border-radius: 999px;
+  background: var(--blue-50);
+  color: var(--blue-700);
+  letter-spacing: 0.04em;
+}
+
+.projects__panel--realisations .projects__panel-count {
+  border-color: rgba(139, 92, 246, 0.25);
+  background: #F5F3FF;
+  color: #6D28D9;
+}
+
+.projects__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--slate-200);
+  border-radius: 999px;
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--slate-600);
+  cursor: pointer;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.25s var(--ease);
+}
+
+.projects__close:hover {
+  background: var(--slate-50);
+  border-color: var(--slate-300);
+  color: var(--navy);
+  transform: translateY(-1px);
+}
+
+.projects__panel.is-open .project-float {
+  animation: panelItemIn 0.55s var(--ease) both;
+}
+
+.projects__panel.is-open .project-float:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
 .projects__list {
   display: flex;
   flex-direction: column;
@@ -1045,6 +1531,7 @@ p {
 }
 
 .project-card {
+  scroll-margin-top: 100px;
   display: grid;
   grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
   align-items: stretch;
@@ -2602,13 +3089,15 @@ a.contact-link:hover .contact-link__arrow {
 }
 
 .closing__photo img {
+  --float-range: 12px;
+  --float-tilt: 0.6deg;
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1026 / 1300;
   object-fit: cover;
   object-position: center top;
-  animation: floatY 8s ease-in-out -1.6s infinite;
+  animation: photoFloat 7s ease-in-out -1.6s infinite;
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, #000 5%, #000 100%),
     linear-gradient(to bottom, transparent 0%, #000 4%, #000 56%, transparent 90%);
@@ -2766,12 +3255,44 @@ a.contact-link:hover .contact-link__arrow {
 /* ---------- 12. Animations & apparition au défilement ---------- */
 @keyframes floatY {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(calc(-1 * var(--float-range, 8px))); }
 }
 
 @keyframes floatMini {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  50% { transform: translateY(calc(-1 * var(--float-range, 4px))); }
+}
+
+/* Flottement des photos (portrait du hero et photo Signature) : léger balancement */
+@keyframes photoFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(calc(-1 * var(--float-range, 10px))) rotate(var(--float-tilt, 0deg)); }
+}
+
+/* Dossiers en verre */
+@keyframes folderFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(calc(-1 * var(--folder-range, 9px))) rotate(var(--folder-tilt, -0.6deg)); }
+}
+
+@keyframes folderImgFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 calc(-1 * var(--img-range, 14px)); }
+}
+
+@keyframes tapHint {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+@keyframes panelOpen {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes panelItemIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.985); }
+  to { opacity: 1; transform: none; }
 }
 
 /* Flottement lié au défilement : la valeur --float-y est mise à jour par script.js
@@ -2782,7 +3303,7 @@ a.contact-link:hover .contact-link__arrow {
 
 @keyframes cardFloat {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(calc(-1 * var(--float-range, 10px))); }
 }
 
 @keyframes groundFloat {
@@ -2792,22 +3313,22 @@ a.contact-link:hover .contact-link__arrow {
 
 @keyframes mockPhoneFloat {
   0%, 100% { transform: rotate(-2deg) translateY(0); }
-  50% { transform: rotate(-2deg) translateY(-7px); }
+  50% { transform: rotate(-2deg) translateY(calc(-1 * var(--float-range, 7px))); }
 }
 
 @keyframes mockAdminFloat {
   0%, 100% { transform: rotate(2deg) translateY(0); }
-  50% { transform: rotate(2deg) translateY(-9px); }
+  50% { transform: rotate(2deg) translateY(calc(-1 * var(--float-range, 9px))); }
 }
 
 @keyframes browserFloat {
   0%, 100% { transform: rotate(-1.5deg) translateY(0); }
-  50% { transform: rotate(-1.5deg) translateY(-7px); }
+  50% { transform: rotate(-1.5deg) translateY(calc(-1 * var(--float-range, 7px))); }
 }
 
 @keyframes phoneFloat {
   0%, 100% { transform: rotate(-2deg) translateY(0); }
-  50% { transform: rotate(-2deg) translateY(-8px); }
+  50% { transform: rotate(-2deg) translateY(calc(-1 * var(--float-range, 8px))); }
 }
 
 @keyframes pulseDot {
@@ -3495,9 +4016,109 @@ a.contact-link:hover .contact-link__arrow {
   }
 }
 
+@media (max-width: 760px) {
+  .folders {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .folder {
+    --folder-range: 13px;
+  }
+
+  .folder__shell {
+    min-height: 236px;
+    margin: 34px 0 0 12px;
+    padding: 24px 20px 20px;
+  }
+
+  .folder__img {
+    --img-range: 18px;
+  }
+
+  .folder__content {
+    max-width: 76%;
+  }
+
+  .folder__title {
+    font-size: clamp(1.5rem, 6.6vw, 2rem);
+  }
+
+  .folder__desc {
+    font-size: 0.875rem;
+  }
+
+  .folders__hint {
+    max-width: 34ch;
+    margin: var(--space-5) auto 0;
+    font-size: 0.8125rem;
+  }
+
+  .projects__panel-head {
+    margin-bottom: var(--space-3);
+  }
+}
+
+@media (max-width: 390px) {
+  .folder__shell {
+    min-height: 228px;
+    padding: 22px 16px 18px;
+  }
+
+  .folder__content {
+    max-width: 78%;
+  }
+
+  .folder__cta {
+    margin-top: 14px;
+    padding: 9px 13px 9px 15px;
+  }
+
+  .folder__tab {
+    padding: 0 16px 4px 14px;
+  }
+}
+
 @media (max-width: 640px) {
   :root {
     --gutter: 24px;
+  }
+
+  /* Flottement renforcé sur mobile pour être bien visible */
+  .hero__portrait img {
+    --float-range: 14px;
+    --float-tilt: -0.8deg;
+    animation-duration: 5.5s;
+  }
+
+  .closing__photo img {
+    --float-range: 16px;
+    --float-tilt: 0.8deg;
+    animation-duration: 6s;
+  }
+
+  .project-float .project-card {
+    --float-range: 12px;
+  }
+
+  .mock-phone,
+  .mock-admin,
+  .browser,
+  .phone {
+    --float-range: 12px;
+  }
+
+  .float-chip,
+  .float-card,
+  .mock-label-tag {
+    --float-range: 10px;
+  }
+
+  .skill-card__icon,
+  .contact-link__icon {
+    --float-range: 6px;
   }
 
   .section,

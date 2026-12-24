@@ -1,7 +1,8 @@
 /* =========================================================
    Armel Swith — Portfolio
    Interactions : menu mobile, lien actif, apparition au
-   défilement, formulaire de contact (mailto / copie).
+   défilement, dossiers de projets, flottement au défilement,
+   formulaire de contact (mailto / copie).
    Aucune dépendance externe. Aucune donnée envoyée à un serveur.
    ========================================================= */
 (function () {
@@ -128,6 +129,114 @@
     });
   }
 
+  /* ---------- Dossiers de projets : ouvrir / fermer ---------- */
+  var folders = $$(".folder");
+
+  function getFolderPanel(folder) {
+    return document.getElementById(folder.getAttribute("aria-controls"));
+  }
+
+  function setFolderOpen(folder, open) {
+    var panel = getFolderPanel(folder);
+    if (!panel) return;
+    var label = folder.getAttribute("data-label") || "";
+    folder.setAttribute("aria-expanded", String(open));
+    folder.classList.toggle("is-open", open);
+    folder.setAttribute("aria-label", (open ? "Fermer le dossier " : "Ouvrir le dossier ") + label);
+    var ctaText = $(".folder__cta-text", folder);
+    if (ctaText) ctaText.textContent = open ? "Fermer le dossier" : "Ouvrir le dossier";
+    panel.hidden = !open;
+    panel.classList.toggle("is-open", open);
+  }
+
+  function closeOtherFolders(except) {
+    folders.forEach(function (folder) {
+      if (folder !== except && folder.getAttribute("aria-expanded") === "true") {
+        setFolderOpen(folder, false);
+      }
+    });
+  }
+
+  function bringIntoView(el, blockMargin) {
+    if (!el) return;
+    var rect = el.getBoundingClientRect();
+    var viewport = window.innerHeight || 800;
+    if (rect.top < 84 || rect.top > viewport - (blockMargin || 160)) {
+      el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  if (folders.length) {
+    folders.forEach(function (folder) {
+      folder.addEventListener("click", function () {
+        var isOpen = folder.getAttribute("aria-expanded") === "true";
+        closeOtherFolders(folder);
+        setFolderOpen(folder, !isOpen);
+        if (!isOpen) {
+          var panel = getFolderPanel(folder);
+          window.requestAnimationFrame(function () {
+            bringIntoView(panel, 180);
+          });
+        }
+      });
+    });
+
+    $$("[data-close-panel]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var panel = button.closest(".projects__panel");
+        if (!panel) return;
+        var folder = document.querySelector('.folder[aria-controls="' + panel.id + '"]');
+        if (!folder) return;
+        setFolderOpen(folder, false);
+        bringIntoView($(".folders"), 260);
+        try {
+          folder.focus({ preventScroll: true });
+        } catch (error) {
+          folder.focus();
+        }
+      });
+    });
+  }
+
+  function openProjectFromHash(hash) {
+    if (!hash || hash.indexOf("#projet-") !== 0) return false;
+    var target = document.getElementById(hash.slice(1));
+    if (!target) return false;
+    var panel = target.closest ? target.closest(".projects__panel") : null;
+    if (!panel) return false;
+    var folder = document.querySelector('.folder[aria-controls="' + panel.id + '"]');
+    if (folder) {
+      closeOtherFolders(folder);
+      setFolderOpen(folder, true);
+    }
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      });
+    });
+    return true;
+  }
+
+  if (folders.length) {
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest ? event.target.closest('a[href^="#projet-"]') : null;
+      if (!link) return;
+      var hash = link.getAttribute("href");
+      if (!document.getElementById(hash.slice(1))) return;
+      event.preventDefault();
+      if (window.history && window.history.pushState) {
+        window.history.pushState(null, "", hash);
+      }
+      openProjectFromHash(hash);
+    });
+
+    window.addEventListener("hashchange", function () {
+      openProjectFromHash(window.location.hash);
+    });
+
+    openProjectFromHash(window.location.hash);
+  }
+
   /* ---------- Flottement lié au défilement (images & cartes) ---------- */
   var floatEls = $$("[data-float]");
 
@@ -143,7 +252,7 @@
       };
     });
 
-    var floatMobile = window.innerWidth <= 640;
+    var floatMobile = window.innerWidth <= 760;
     var floatTicking = false;
     var floatRunning = false;
 
@@ -161,8 +270,8 @@
     function measureFloats() {
       var viewport = window.innerHeight || 800;
       var half = viewport / 2;
-      // Sur mobile, le mouvement est plus discret pour rester confortable.
-      var factor = floatMobile ? 0.6 : 1;
+      // Sur mobile, le mouvement est un peu plus ample pour rester bien visible.
+      var factor = floatMobile ? 0.85 : 1;
 
       floatItems.forEach(function (item) {
         if (!item.visible) return;
@@ -237,7 +346,7 @@
     window.addEventListener(
       "resize",
       function () {
-        floatMobile = window.innerWidth <= 640;
+        floatMobile = window.innerWidth <= 760;
         requestFloatFrame();
       },
       { passive: true }

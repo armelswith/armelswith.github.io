@@ -31,8 +31,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/img/armel-swith.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=4">
 
   <script type="application/ld+json">
   {
@@ -198,9 +198,78 @@
           </p>
         </div>
 
-        <div class="projects__list">
+        <!-- Deux dossiers flottants en verre : un clic affiche les projets correspondants -->
+        <div class="folders">
+          <button class="folder folder--projets" id="folder-projets" type="button" aria-expanded="false" aria-controls="panel-projets" aria-label="Ouvrir le dossier Mes projets" data-label="Mes projets" data-float data-float-amp="24">
+            <span class="folder__back" aria-hidden="true"></span>
+            <span class="folder__tab" aria-hidden="true">
+              <svg class="folder__tab-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+              Projets
+            </span>
+            <span class="folder__shell">
+              <span class="folder__images" aria-hidden="true">
+                <img class="folder__img folder__img--a" src="assets/img/projet-garba-choco.jpg" alt="" width="640" height="758" loading="lazy" decoding="async">
+                <img class="folder__img folder__img--b" src="assets/img/projet-leo-vitrie.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
+              </span>
+              <span class="folder__frost" aria-hidden="true"></span>
+              <span class="folder__content">
+                <span class="folder__eyebrow">// 2 projets</span>
+                <span class="folder__title">Mes projets</span>
+                <span class="folder__desc">Applications web &amp; sites vitrines</span>
+                <span class="folder__names">Garba Choco · LEO VITRIE</span>
+                <span class="folder__cta">
+                  <span class="folder__cta-text">Ouvrir le dossier</span>
+                  <svg class="folder__cta-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button class="folder folder--realisations" id="folder-realisations" type="button" aria-expanded="false" aria-controls="panel-realisations" aria-label="Ouvrir le dossier Mes réalisations" data-label="Mes réalisations" data-float data-float-amp="28">
+            <span class="folder__back" aria-hidden="true"></span>
+            <span class="folder__tab" aria-hidden="true">
+              <svg class="folder__tab-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+              Réalisations
+            </span>
+            <span class="folder__shell">
+              <span class="folder__images" aria-hidden="true">
+                <img class="folder__img folder__img--a" src="assets/img/projet-didi-b.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async">
+                <img class="folder__img folder__img--b" src="assets/img/projet-benelux-note.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async">
+              </span>
+              <span class="folder__frost" aria-hidden="true"></span>
+              <span class="folder__content">
+                <span class="folder__eyebrow">// 2 réalisations</span>
+                <span class="folder__title">Mes réalisations</span>
+                <span class="folder__desc">Expériences web &amp; boutiques en ligne</span>
+                <span class="folder__names">DIDI B · Benelux Note</span>
+                <span class="folder__cta">
+                  <span class="folder__cta-text">Ouvrir le dossier</span>
+                  <svg class="folder__cta-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <p class="folders__hint">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V6a2 2 0 0 1 4 0v5"/><path d="M13 11V9a2 2 0 0 1 4 0v2"/><path d="M17 11v-1a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1.5a7 7 0 0 1-5.6-2.8L4 14.5a2 2 0 0 1 3.1-2.5L9 14"/></svg>
+          Appuie sur un dossier pour l'ouvrir.
+        </p>
+
+        <div class="projects__panels">
+          <!-- Dossier 1 : Mes projets -->
+          <div class="projects__panel" id="panel-projets" role="region" aria-labelledby="folder-projets" hidden>
+            <div class="projects__panel-head">
+              <p class="projects__panel-label"><span class="eyebrow__mark" aria-hidden="true">//</span> Mes projets <span class="projects__panel-count">2 projets</span></p>
+              <button class="projects__close" type="button" data-close-panel>
+                Fermer
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+
+            <div class="projects__list">
           <!-- Projet 01 : Garba Choco -->
-          <div class="project-float reveal" data-float data-float-amp="20">
+          <div class="project-float" data-float data-float-amp="20">
             <article class="project-card" id="projet-garba-choco">
               <div class="project-card__visual project-visual project-visual--garba">
                 <div class="mock-stage" aria-hidden="true">
@@ -309,7 +378,7 @@
           </div>
 
           <!-- Projet 02 : Site vitrine LEO VITRIE -->
-          <div class="project-float reveal" data-float data-float-amp="20">
+          <div class="project-float" data-float data-float-amp="20">
             <article class="project-card project-card--reverse" id="projet-leo-vitrie">
               <div class="project-card__visual project-visual project-visual--vitrine">
                 <div class="vitrine-scene" aria-hidden="true">
@@ -384,9 +453,22 @@
               </div>
             </article>
           </div>
+            </div>
+          </div>
 
+          <!-- Dossier 2 : Mes réalisations -->
+          <div class="projects__panel projects__panel--realisations" id="panel-realisations" role="region" aria-labelledby="folder-realisations" hidden>
+            <div class="projects__panel-head">
+              <p class="projects__panel-label"><span class="eyebrow__mark" aria-hidden="true">//</span> Mes réalisations <span class="projects__panel-count">2 réalisations</span></p>
+              <button class="projects__close" type="button" data-close-panel>
+                Fermer
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+
+            <div class="projects__list">
           <!-- Projet 03 : DIDI B — site de fans -->
-          <div class="project-float reveal" data-float data-float-amp="20">
+          <div class="project-float" data-float data-float-amp="20">
             <article class="project-card" id="projet-didi-b">
               <div class="project-card__visual project-visual project-visual--didi">
                 <div class="phone-scene" aria-hidden="true">
@@ -455,7 +537,7 @@
           </div>
 
           <!-- Projet 04 : Benelux Note — librairie en ligne -->
-          <div class="project-float reveal" data-float data-float-amp="20">
+          <div class="project-float" data-float data-float-amp="20">
             <article class="project-card project-card--reverse" id="projet-benelux-note">
               <div class="project-card__visual project-visual project-visual--benelux">
                 <div class="phone-scene" aria-hidden="true">
@@ -520,6 +602,8 @@
                 </div>
               </div>
             </article>
+          </div>
+            </div>
           </div>
         </div>
       </div>
@@ -853,6 +937,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
