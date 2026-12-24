@@ -128,6 +128,124 @@
     });
   }
 
+  /* ---------- Flottement lié au défilement (images & cartes) ---------- */
+  var floatEls = $$("[data-float]");
+
+  if (floatEls.length && !reduceMotion && "requestAnimationFrame" in window) {
+    var floatItems = floatEls.map(function (el) {
+      var amp = parseFloat(el.getAttribute("data-float-amp"));
+      return {
+        el: el,
+        amp: isNaN(amp) ? 18 : amp,
+        current: 0,
+        target: 0,
+        visible: false
+      };
+    });
+
+    var floatMobile = window.innerWidth <= 640;
+    var floatTicking = false;
+    var floatRunning = false;
+
+    function clampFloat(value) {
+      return Math.min(1, Math.max(-1, value));
+    }
+
+    function findFloatItem(el) {
+      for (var i = 0; i < floatItems.length; i++) {
+        if (floatItems[i].el === el) return floatItems[i];
+      }
+      return null;
+    }
+
+    function measureFloats() {
+      var viewport = window.innerHeight || 800;
+      var half = viewport / 2;
+      // Sur mobile, le mouvement est plus discret pour rester confortable.
+      var factor = floatMobile ? 0.6 : 1;
+
+      floatItems.forEach(function (item) {
+        if (!item.visible) return;
+        var rect = item.el.getBoundingClientRect();
+        var center = rect.top + rect.height / 2;
+        // -1 en haut de l'écran, 0 au centre, +1 en bas :
+        // l'élément flotte doucement à contre-sens du défilement, vers le bas comme vers le haut.
+        var progress = clampFloat((center - half) / (half + rect.height / 2));
+        item.target = progress * item.amp * factor;
+      });
+    }
+
+    function animateFloats() {
+      var moving = false;
+
+      floatItems.forEach(function (item) {
+        if (!item.visible) return;
+        var delta = item.target - item.current;
+        if (Math.abs(delta) > 0.05) {
+          item.current += delta * 0.12;
+          moving = true;
+        } else {
+          item.current = item.target;
+        }
+        item.el.style.setProperty("--float-y", item.current.toFixed(2) + "px");
+      });
+
+      if (moving) {
+        window.requestAnimationFrame(animateFloats);
+      } else {
+        floatRunning = false;
+      }
+    }
+
+    function requestFloatFrame() {
+      if (floatTicking) return;
+      floatTicking = true;
+      window.requestAnimationFrame(function () {
+        floatTicking = false;
+        measureFloats();
+        if (!floatRunning) {
+          floatRunning = true;
+          animateFloats();
+        }
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      var floatObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            var item = findFloatItem(entry.target);
+            if (!item) return;
+            item.visible = entry.isIntersecting;
+            if (item.visible) requestFloatFrame();
+          });
+        },
+        { rootMargin: "18% 0px 18% 0px", threshold: 0 }
+      );
+
+      floatItems.forEach(function (item) {
+        floatObserver.observe(item.el);
+      });
+    } else {
+      floatItems.forEach(function (item) {
+        item.visible = true;
+      });
+      requestFloatFrame();
+    }
+
+    window.addEventListener("scroll", requestFloatFrame, { passive: true });
+    window.addEventListener(
+      "resize",
+      function () {
+        floatMobile = window.innerWidth <= 640;
+        requestFloatFrame();
+      },
+      { passive: true }
+    );
+    window.addEventListener("load", requestFloatFrame);
+    requestFloatFrame();
+  }
+
   /* ---------- Formulaire de contact ---------- */
   var form = $("#contact-form");
   var successBox = $("#form-success");

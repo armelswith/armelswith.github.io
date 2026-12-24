@@ -18,11 +18,11 @@ Puis ouvre l'adresse affichée (par exemple `http://localhost:3000`). Un simple 
 | --- | --- |
 | `index.html` | Page principale : en-tête, hero (portrait + statut vibe coder), 4 projets flottants, compétences, contact, signature « Le mot d'Armel » (photo du bas), pied de page |
 | `styles.css` | Tout le design (variables en haut dans `:root`, responsive, animations, impression du CV) |
-| `script.js` | Menu mobile, lien de navigation actif, apparition au défilement, formulaire de contact |
+| `script.js` | Menu mobile, lien de navigation actif, apparition et flottement au défilement, formulaire de contact |
 | `cv.html` | Version imprimable du CV (source du PDF) |
 | `mentions-legales.html` | Mentions légales (éditeur, hébergement, propriété intellectuelle, données) |
 | `assets/cv/Armel-Swith-CV.pdf` | CV téléchargeable (1 page A4, avec photo) |
-| `assets/fonts/` | Polices auto-hébergées : Space Grotesk, Inter, JetBrains Mono (`.woff2` + `fonts.css`) |
+| `assets/fonts/` | Polices auto-hébergées : Plus Jakarta Sans, Inter, JetBrains Mono (`.woff2` + `fonts.css`) |
 | `assets/img/armel-swith.jpg` | Portrait studio : arrière-plan du hero (en haut) et photo du CV (sert aussi à l'image Open Graph) |
 | `assets/img/armel-swith-vibe.jpg` | Photo « maillot vert » avec citation : arrière-plan de la section Signature (en bas), avec fondu transparent vers le bas |
 | `assets/img/projet-*.jpg` | Captures de présentation des 4 projets (Garba Choco, LEO VITRIE, DIDI B, Benelux Note) |
@@ -129,12 +129,13 @@ Variables centralisées en haut de `styles.css` (`:root`) :
 - **Bleu électrique** `#3B82F6` — accents, icônes, points, dégradés (déclinaison `#2563EB` pour les boutons et liens sur fond clair) ;
 - **Ambre** `#F59E0B` — accents chauds, badges, soulignements (déclinaison `#B45309` pour le texte sur fond clair) ;
 - **Fond clair** `#F8FAFC` ;
-- **Typographie** : Space Grotesk (titres), Inter (texte), JetBrains Mono (badges, labels, code) ;
+- **Typographie** : Plus Jakarta Sans (titres, poids 700/800), Inter (texte et interfaces), JetBrains Mono (code, badges et étiquettes techniques) ; toutes les tailles utilisent `clamp()` pour s'adapter du mobile (320 px) au grand écran ;
 - **Grille** : espacements sur une base de 8 px (`--space-1` à `--space-14`), conteneur `1180px`, coins arrondis `8 / 12 / 16 / 24 / 32 px` ;
 - **Projets flottants** : chaque carte de projet lévite doucement au-dessus de son ombre (animations `cardFloat` et `groundFloat`, décalées d'une carte à l'autre), et les éléments internes (téléphone, navigateur, cartes d'info) flottent à leur propre rythme. Le tout est désactivé avec `prefers-reduced-motion`.
+- **Flottement au défilement** : les images (portrait du hero, photo de la section Signature) et les cartes d'information (projets, compétences, liens de contact, formulaire) sont marquées `data-float` avec une amplitude `data-float-amp`. `script.js` calcule leur position par rapport au centre de l'écran et fait varier la propriété CSS `--float-y` (utilisée par `translate`) avec un léger lissage : les éléments flottent doucement à contre-sens du défilement, que l'on descende ou que l'on remonte. Mouvement réduit de 40 % sur mobile et totalement désactivé si `prefers-reduced-motion` est actif.
 
 ## 9. Crédits
 
-- Polices **Space Grotesk**, **Inter** et **JetBrains Mono** : distribuées sous licence SIL Open Font License 1.1, auto-hébergées dans `assets/fonts/`.
+- Polices **Plus Jakarta Sans**, **Inter** et **JetBrains Mono** : distribuées sous licence SIL Open Font License 1.1, auto-hébergées dans `assets/fonts/`.
 - Captures des projets **Garba Choco** (`https://fresh-garbadeschoco.base44.app/`), **LEO VITRIE** (`https://leovitrie-io.netlify.app/`), **DIDI B** (`https://didi-b-fan.base44.app/`) et **Benelux Note** (`https://benelux-book.base44.app/`) : réalisées sur les sites en ligne et utilisées à titre de présentation des projets.
 - **DIDI B** est un site de fans non officiel, sans affiliation avec l'artiste ni avec ses labels.
