@@ -1,0 +1,49 @@
+# =========================================================
+# Sécurité et performances pour un hébergement Apache
+# (OVH, Ionos, cPanel...)
+# Netlify / Cloudflare Pages / Vercel utilisent plutôt _headers ou vercel.json
+# =========================================================
+
+Options -Indexes
+DirectoryIndex index.html
+ServerSignature Off
+AddDefaultCharset UTF-8
+
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header always set X-XSS-Protection "0"
+
+  # Les polices, images et le CV peuvent être mis en cache longtemps
+  <FilesMatch "\.(woff2|png|jpe?g|svg|webp|ico|pdf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Pages HTML, CSS et JS : revalidation systématique
+  <FilesMatch "\.(html|css|js|json|txt)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Forcer HTTPS (à retirer si l'hébergeur gère déjà la redirection)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Empêcher l'exécution de scripts dans les dossiers d'images, polices et CV
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://armelswith.github.io/sitemap.xml
