@@ -16,7 +16,7 @@ Puis ouvre l'adresse affichée (par exemple `http://localhost:3000`). Un simple 
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html` | Page principale : en-tête, hero (portrait + statut vibe coder), 2 dossiers flottants en verre (« Mes projets » / « Mes réalisations ») qui affichent les 4 projets au clic, compétences, contact, signature « Le mot d'Armel » (photo du bas), pied de page |
+| `index.html` | Page principale : en-tête, hero (portrait + statut vibe coder), 2 dossiers flottants en verre (« Mes projets » / « Mes réalisations ») qui affichent les 5 projets au clic, compétences, contact, signature « Le mot d'Armel » (photo du bas), pied de page |
 | `styles.css` | Tout le design (variables en haut dans `:root`, dossiers en verre dépoli, responsive, animations, impression du CV) |
 | `script.js` | Menu mobile, lien de navigation actif, apparition au défilement, ouverture/fermeture des dossiers et ancres projets, flottement au défilement, formulaire de contact |
 | `cv.html` | Version imprimable du CV (source du PDF) |
@@ -25,7 +25,7 @@ Puis ouvre l'adresse affichée (par exemple `http://localhost:3000`). Un simple 
 | `assets/fonts/` | Polices auto-hébergées : Plus Jakarta Sans, Inter, JetBrains Mono (`.woff2` + `fonts.css`) |
 | `assets/img/armel-swith.jpg` | Portrait studio : arrière-plan du hero (en haut) et photo du CV (sert aussi à l'image Open Graph) |
 | `assets/img/armel-swith-vibe.jpg` | Photo « maillot vert » avec citation : arrière-plan de la section Signature (en bas), avec fondu transparent vers le bas |
-| `assets/img/projet-*.jpg` | Captures de présentation des 4 projets (Garba Choco, LEO VITRIE, DIDI B, Benelux Note), aussi utilisées en arrière-plan derrière le verre des dossiers |
+| `assets/img/projet-*.jpg` | Captures de présentation des 5 projets (Garba Choco, LEO VITRIE, ARMELcode, DIDI B, Benelux Note), aussi utilisées en arrière-plan derrière le verre des dossiers |
 | `assets/img/og-armel-swith.jpg` | Image de partage Open Graph / Twitter (1200 × 630) |
 | `robots.txt` | Autorise l'indexation par les moteurs de recherche |
 | `_headers` | En-têtes de sécurité et cache pour Netlify / Cloudflare Pages |
@@ -40,11 +40,12 @@ Puis ouvre l'adresse affichée (par exemple `http://localhost:3000`). Un simple 
 - **Localisation** : Abidjan, Côte d'Ivoire · à distance
 - **Positionnement** : développeur web & mobile, **vibe coder** (IA générative et vibe coding mis en avant dans le hero, les compétences, le CV, les métadonnées et le JSON-LD)
 - **Photos** : les deux photos sont sur le portfolio — le portrait studio `armel-swith.jpg` en arrière-plan du hero **en haut** (et en tête du CV), et la photo `armel-swith-vibe.jpg` (maillot vert, téléphone et citation) en arrière-plan de la section « Le mot d'Armel » **en bas**, juste avant le pied de page, avec un fondu transparent vers le bas (desktop, tablette et mobile)
-- **Projets** : 4 projets rangés dans **2 dossiers flottants en verre** — un appui sur « Mes projets » ou « Mes réalisations » ouvre le dossier et affiche ses projets (un seul dossier ouvert à la fois, bouton « Fermer », ancres `#projet-*` du pied de page qui ouvrent automatiquement le bon dossier) :
-  - **Dossier « Mes projets »** :
+- **Projets** : 5 projets rangés dans **2 dossiers flottants en verre** — un appui sur « Mes projets » ou « Mes réalisations » ouvre le dossier et affiche ses projets (un seul dossier ouvert à la fois, bouton « Fermer », ancres `#projet-*` du pied de page qui ouvrent automatiquement le bon dossier) :
+  - **Dossier « Mes projets » (3 projets)** :
     - **Garba Choco** — application web de commandes, espace admin et paiement Stripe : `https://fresh-garbadeschoco.base44.app/`
     - **LEO VITRIE** — site vitrine pour un artisan vitrier : `https://leovitrie-io.netlify.app/`
-  - **Dossier « Mes réalisations »** :
+    - **ARMELcode** — jeu de frappe spatial pour apprendre à taper sans regarder son clavier (4 langues, modes Apprentissage adaptatif et Arcade, clavier physique ou tactile, 1 fichier autonome jouable hors-ligne) : `https://armelcode.netlify.app/` — code source : `https://github.com/armelswith/ARMELcode`
+  - **Dossier « Mes réalisations » (2 réalisations)** :
     - **DIDI B** — site de fans non officiel (rap ivoire, trap & afrobeat) : `https://didi-b-fan.base44.app/`
     - **Benelux Note** — librairie indépendante en ligne à Abidjan : `https://benelux-book.base44.app/`
 
@@ -140,5 +141,5 @@ Variables centralisées en haut de `styles.css` (`:root`) :
 ## 9. Crédits
 
 - Polices **Plus Jakarta Sans**, **Inter** et **JetBrains Mono** : distribuées sous licence SIL Open Font License 1.1, auto-hébergées dans `assets/fonts/`.
-- Captures des projets **Garba Choco** (`https://fresh-garbadeschoco.base44.app/`), **LEO VITRIE** (`https://leovitrie-io.netlify.app/`), **DIDI B** (`https://didi-b-fan.base44.app/`) et **Benelux Note** (`https://benelux-book.base44.app/`) : réalisées sur les sites en ligne et utilisées à titre de présentation des projets.
+- Captures des projets **Garba Choco** (`https://fresh-garbadeschoco.base44.app/`), **LEO VITRIE** (`https://leovitrie-io.netlify.app/`), **ARMELcode** (`https://armelcode.netlify.app/`), **DIDI B** (`https://didi-b-fan.base44.app/`) et **Benelux Note** (`https://benelux-book.base44.app/`) : réalisées sur les sites en ligne et utilisées à titre de présentation des projets.
 - **DIDI B** est un site de fans non officiel, sans affiliation avec l'artiste ni avec ses labels.

@@ -1238,6 +1238,18 @@ p {
   animation-duration: 8.8s;
 }
 
+.folder--projets .folder__img--c {
+  left: 4%;
+  bottom: -24%;
+  width: 40%;
+  aspect-ratio: 1024 / 672;
+  object-position: top center;
+  transform: rotate(-5deg);
+  animation-delay: -4.6s;
+  animation-duration: 8.2s;
+  opacity: 0.92;
+}
+
 .folder--realisations .folder__img--a {
   top: -16%;
   right: 20%;
@@ -2449,6 +2461,91 @@ p {
 .float-card__icon--green {
   background: rgba(0, 230, 118, 0.14);
   color: #047857;
+}
+
+/* ---------- 8c. Maquette ARMELcode (jeu de frappe spatial) ---------- */
+.project-visual--armelcode {
+  background:
+    radial-gradient(85% 65% at 84% 8%, rgba(139, 92, 246, 0.42) 0%, rgba(139, 92, 246, 0) 60%),
+    radial-gradient(75% 60% at 8% 96%, rgba(34, 211, 238, 0.26) 0%, rgba(34, 211, 238, 0) 62%),
+    linear-gradient(155deg, #0E1330 0%, #090D20 54%, #050812 100%);
+}
+
+.project-visual--armelcode::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(165, 180, 252, 0.28) 1px, transparent 1px),
+    radial-gradient(rgba(103, 232, 249, 0.22) 1px, transparent 1px);
+  background-size: 26px 26px, 54px 54px;
+  background-position: 0 0, 13px 13px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 46%, transparent 26%, #000 100%);
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 46%, transparent 26%, #000 100%);
+}
+
+.code-scene {
+  position: relative;
+  width: 100%;
+  max-width: 448px;
+  padding: var(--space-2) 0 var(--space-4);
+}
+
+.browser--code {
+  background: #0B1026;
+  border-color: rgba(165, 180, 252, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.16),
+    0 36px 64px -26px rgba(2, 6, 23, 0.9),
+    0 12px 24px -12px rgba(2, 6, 23, 0.65);
+  transform: rotate(-1.5deg);
+  animation: browserFloat 7.4s ease-in-out infinite;
+}
+
+.browser--code .browser__bar {
+  background: #131A38;
+  border-bottom-color: rgba(148, 163, 184, 0.16);
+}
+
+.browser--code .browser__dots i:nth-child(3) {
+  background: #475569;
+}
+
+.browser--code .browser__url {
+  background: rgba(9, 13, 32, 0.78);
+  border-color: rgba(148, 163, 184, 0.2);
+  color: #CBD5E1;
+}
+
+.browser--code .browser__url svg {
+  color: #94A3B8;
+}
+
+.browser--code img {
+  aspect-ratio: 1024 / 672;
+  object-position: top center;
+}
+
+.float-card--langs {
+  top: -18px;
+  right: -8px;
+  animation-delay: -1.6s;
+}
+
+.float-card--keyboard {
+  bottom: 2px;
+  left: -12px;
+  animation-delay: -3.4s;
+}
+
+.float-card__icon--violet {
+  background: #F5F3FF;
+  color: #7C3AED;
+}
+
+.float-card__icon--cyan {
+  background: #ECFEFF;
+  color: #0891B2;
 }
 
 /* ---------- 9. Compétences ---------- */
@@ -4233,6 +4330,21 @@ a.contact-link:hover .contact-link__arrow {
     left: 0;
   }
 
+  .code-scene {
+    padding: var(--space-1) 0 var(--space-4);
+  }
+
+  .float-card--langs {
+    top: auto;
+    right: 0;
+    bottom: 46px;
+  }
+
+  .float-card--keyboard {
+    bottom: -14px;
+    left: 0;
+  }
+
   .phone {
     width: 200px;
     padding: 7px;
@@ -4435,6 +4547,10 @@ a.contact-link:hover .contact-link__arrow {
 
   .float-card--design {
     bottom: 40px;
+  }
+
+  .float-card--langs {
+    bottom: 42px;
   }
 
   .browser__plus {
