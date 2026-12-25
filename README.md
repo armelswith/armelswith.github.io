@@ -78,29 +78,34 @@ Copy-Item "D:\Temp\opencode\cv.pdf" "portfolio\assets\cv\Armel-Swith-CV.pdf" -Fo
 
 ## 5. Mettre le portfolio en ligne
 
-### En ligne : GitHub Pages
+### En ligne : Netlify (site principal) + GitHub Pages (miroir)
 
-Le portfolio est publié sur **GitHub Pages** :
+Le portfolio est publié sur **Netlify** :
+
+- **Site** : https://armelswith.netlify.app/
+- **Projet Netlify** : `armelswith` (ID `2c87fcf7-b008-4a30-aee8-f389a98deed6`)
+- **En-têtes** : `_headers` (CSP, HSTS, cache) appliqués automatiquement par Netlify
+
+Une copie miroir est publiée sur **GitHub Pages** :
 
 - **Site** : https://armelswith.github.io/
 - **Dépôt** : https://github.com/armelswith/armelswith.github.io (branche `main`, dossier racine)
 
-Pour mettre à jour le site : modifier les fichiers de `portfolio/`, puis pousser sur la branche `main` du dépôt (ou demander la mise à jour). Le déploiement est automatique en une minute environ.
+Pour mettre à jour le site : modifier les fichiers de `portfolio/`, pousser sur la branche `main` du dépôt (GitHub Pages se met à jour en une minute environ), puis redéployer sur Netlify (glisser-déposer le dossier `portfolio` dans le tableau de bord Netlify, ou commande `netlify deploy --prod --dir portfolio`).
 
 ### Autres solutions (si besoin)
 
-- **Netlify** : https://app.netlify.com → **Add new site → Deploy manually** (glisser-déposer le dossier `portfolio` ou le fichier `armel-portfolio.zip`). Les en-têtes de `_headers` et le HTTPS sont actifs automatiquement.
 - **Cloudflare Pages** : https://pages.cloudflare.com (glisser-déposer le dossier ou le ZIP).
 - **Vercel** : https://vercel.com (les en-têtes de `vercel.json` sont pris en compte).
 - **Apache** (OVH, Ionos, cPanel…) : envoyer le contenu du dossier à la racine via FTP ; `.htaccess` s'occupe de la sécurité, du cache et de la redirection HTTPS.
 
 ### Déjà configuré pour la mise en ligne
 
-- URL absolues de partage dans `index.html` : `og:url`, `og:image`, `twitter:image`, `link rel="canonical"`, données structurées JSON-LD ;
+- URL absolues de partage dans `index.html` : `og:url`, `og:image`, `twitter:image`, `link rel="canonical"`, données structurées JSON-LD (adresse principale : `https://armelswith.netlify.app/`) ;
 - `sitemap.xml` créé et référencé dans `robots.txt` ;
-- section **Hébergement** de `mentions-legales.html` complétée (GitHub Pages).
+- section **Hébergement** de `mentions-legales.html` complétée (Netlify + miroir GitHub Pages).
 
-Si tu changes de domaine plus tard, remplace `https://armelswith.github.io/` par la nouvelle adresse dans `index.html`, `robots.txt`, `sitemap.xml` et `mentions-legales.html`.
+Si tu changes de domaine plus tard (par exemple `armelswith.io`), remplace `https://armelswith.netlify.app/` par la nouvelle adresse dans `index.html`, `robots.txt`, `sitemap.xml` et `mentions-legales.html`.
 
 ## 6. Formulaire de contact
 
